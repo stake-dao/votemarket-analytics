@@ -87,6 +87,15 @@ jobs:
           git config user.email "actions@github.com"
           git config user.name "Stake DAO Automation"
           git add .
+
+          diff_status=0
+          git diff --cached --quiet || diff_status=$?
+          case "$diff_status" in
+            0) echo "No changes to commit."; exit 0 ;;
+            1) ;; # Staged changes
+            *) exit "$diff_status" ;;
+          esac
+
           git commit -m "$(date +"%Y-%m-%d %H:%M:%S"): Auto-update analytics ve and vl data"
           git push
         shell: bash
